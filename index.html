@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل - جامعة آل البيت</title>
+    <!-- استخدام Tailwind CSS للتصميم العصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خط Tajawal من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #800000;
+            --beige: #F5F5DC;
+            --dark-beige: #E6D5B8;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--beige);
+            color: #333;
+        }
+        .bg-maroon { background-color: var(--maroon); }
+        .text-maroon { color: var(--maroon); }
+        .border-maroon { border-color: var(--maroon); }
+        .btn-maroon {
+            background-color: var(--maroon);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-maroon:hover {
+            background-color: #600000;
+            transform: translateY(-2px);
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(128, 0, 0, 0.1);
+        }
+        input, select {
+            border: 1px solid var(--dark-beige);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--maroon);
+        }
+        .result-box {
+            background: linear-gradient(135deg, var(--maroon) 0%, #a00000 100%);
+            color: white;
+        }
+        .funny-msg {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            font-style: italic;
+            border-right: 4px solid #ffd700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-maroon text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl font-extrabold mb-2">جامعة آل البيت</h1>
+            <p class="text-lg opacity-90">حاسبة المعدل التراكمي والفصلي الذكية</p>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Previous GPA Section -->
+        <section class="card p-6 mb-8 border-t-4 border-maroon">
+            <h2 class="text-xl font-bold text-maroon mb-4 flex items-center">
+                <span class="ml-2">📊</span> البيانات التراكمية (اختياري)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col">
+                    <label class="mb-1 text-sm font-bold">المعدل التراكمي السابق:</label>
+                    <input type="number" id="prevGPA" step="0.01" min="0" max="4" placeholder="مثلاً: 3.50">
+                </div>
+                <div class="flex flex-col">
+                    <label class="mb-1 text-sm font-bold">عدد الساعات المقطوعة:</label>
+                    <input type="number" id="prevHours" min="0" placeholder="مثلاً: 60">
+                </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">* اتركها فارغة إذا كنت تريد حساب المعدل الفصلي فقط.</p>
+        </section>
+
+        <!-- Semester Courses Section -->
+        <section class="card p-6 border-t-4 border-maroon">
+            <h2 class="text-xl font-bold text-maroon mb-4 flex items-center">
+                <span class="ml-2">📚</span> مواد الفصل الحالي
+            </h2>
+            
+            <div id="coursesList" class="space-y-4">
+                <!-- Course Row Template -->
+                <div class="course-row grid grid-cols-12 gap-2 items-end border-b border-gray-100 pb-4">
+                    <div class="col-span-5 md:col-span-6 flex flex-col">
+                        <label class="text-xs font-bold mb-1">اسم المادة</label>
+                        <input type="text" placeholder="مثلاً: مهارات حاسوب">
+                    </div>
+                    <div class="col-span-3 md:col-span-2 flex flex-col">
+                        <label class="text-xs font-bold mb-1">الساعات</label>
+                        <select class="course-hours">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3" selected>3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div class="col-span-3 md:col-span-3 flex flex-col">
+                        <label class="text-xs font-bold mb-1">العلامة/التقدير</label>
+                        <select class="course-grade">
+                            <option value="4.00">امتياز (A+)</option>
+                            <option value="4.00">امتياز (A)</option>
+                            <option value="3.75">ممتاز (A-)</option>
+                            <option value="3.50">ممتاز (B+)</option>
+                            <option value="3.25">جيد جداً (B)</option>
+                            <option value="3.00">جيد جداً (B-)</option>
+                            <option value="2.75">جيد (C+)</option>
+                            <option value="2.50">جيد (C)</option>
+                            <option value="2.25">مقبول (D+)</option>
+                            <option value="2.00">مقبول (D)</option>
+                            <option value="1.75">ضعيف (D-)</option>
+                            <option value="1.50">ضعيف (E)</option>
+                            <option value="0.00">راسب (F)</option>
+                        </select>
+                    </div>
+                    <div class="col-span-1 flex justify-center">
+                        <button onclick="removeRow(this)" class="text-red-500 hover:text-red-700 p-2">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-4">
+                <button onclick="addRow()" class="px-6 py-2 border-2 border-maroon text-maroon font-bold rounded-lg hover:bg-maroon hover:text-white transition-all">
+                    + إضافة مادة
+                </button>
+                <button onclick="calculateGPA()" class="px-10 py-2 btn-maroon font-bold rounded-lg shadow-md">
+                    احسب المعدل
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="hidden mt-8">
+            <div class="result-box p-8 rounded-2xl shadow-2xl text-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-sm opacity-80 mb-1">المعدل الفصلي</p>
+                        <h3 id="semesterGPA" class="text-5xl font-black">0.00</h3>
+                    </div>
+                    <div id="cumulativeContainer">
+                        <p class="text-sm opacity-80 mb-1">المعدل التراكمي الجديد</p>
+                        <h3 id="cumulativeGPA" class="text-5xl font-black">0.00</h3>
+                    </div>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/20">
+                    <p class="text-xl font-bold">التقدير العام: <span id="ratingText">-</span></p>
+                    <!-- رسالة مضحكة تظهر في حال كان المعدل منخفض -->
+                    <div id="funnyMsgBox" class="funny-msg hidden">
+                        <span id="funnyMsgText"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-6 border-t border-gray-200">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 font-medium">تم التطوير بواسطة <span class="text-maroon font-bold">معاذ الخوالدة</span></p>
+            <p class="text-xs text-gray-400 mt-1">جامعة آل البيت - 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // مصفوفة العبارات المضحكة
+        const funnyPhrases = [
+            "شد حيلك يا وحش، الصيفي بناديك! 🏖️",
+            "المعدل هاد بده صلاة استخارة قبل ما تفتحه 🤲",
+            "لا تقلق، الشهادة كرتونة والمعدل رقم.. بس جيب خبز وأنت مروح 🥖",
+            "وضعك لوز، بس اللوز مر شوي 🌰",
+            "المهم الأخلاق والروح الرياضية يا بطل! 🏆",
+            "عادي.. أينشتاين رسب بالرياضيات (إشاعة بس عشان ترفع معنوياتك) 🧠",
+            "المعدل هاد بده واسطة من المريخ عشان يتعدل 🚀",
+            "شكله الفصل الجاي رح نقضيه بالمكتبة (أو الكافيتيريا) ☕"
+        ];
+
+        // دالة إضافة سطر جديد للمواد
+        function addRow() {
+            const container = document.getElementById('coursesList');
+            const row = document.createElement('div');
+            row.className = 'course-row grid grid-cols-12 gap-2 items-end border-b border-gray-100 pb-4';
+            row.innerHTML = `
+                <div class="col-span-5 md:col-span-6 flex flex-col">
+                    <input type="text" placeholder="اسم المادة">
+                </div>
+                <div class="col-span-3 md:col-span-2 flex flex-col">
+                    <select class="course-hours">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="col-span-3 md:col-span-3 flex flex-col">
+                    <select class="course-grade">
+                        <option value="4.00">امتياز (A+)</option>
+                        <option value="4.00">امتياز (A)</option>
+                        <option value="3.75">ممتاز (A-)</option>
+                        <option value="3.50">ممتاز (B+)</option>
+                        <option value="3.25">جيد جداً (B)</option>
+                        <option value="3.00">جيد جداً (B-)</option>
+                        <option value="2.75">جيد (C+)</option>
+                        <option value="2.50">جيد (C)</option>
+                        <option value="2.25">مقبول (D+)</option>
+                        <option value="2.00">مقبول (D)</option>
+                        <option value="1.75">ضعيف (D-)</option>
+                        <option value="1.50">ضعيف (E)</option>
+                        <option value="0.00">راسب (F)</option>
+                    </select>
+                </div>
+                <div class="col-span-1 flex justify-center">
+                    <button onclick="removeRow(this)" class="text-red-500 hover:text-red-700 p-2">✕</button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        // دالة حذف سطر المادة
+        function removeRow(btn) {
+            const rows = document.querySelectorAll('.course-row');
+            if (rows.length > 1) {
+                btn.closest('.course-row').remove();
+            }
+        }
+
+        // دالة الحصول على التقدير النصي
+        function getRating(gpa) {
+            if (gpa >= 3.50) return "امتياز";
+            if (gpa >= 3.00) return "جيد جداً";
+            if (gpa >= 2.50) return "جيد";
+            if (gpa >= 2.00) return "مقبول";
+            if (gpa >= 1.50) return "ضعيف";
+            return "راسب";
+        }
+
+        // دالة حساب المعدل
+        function calculateGPA() {
+            const prevGPA = parseFloat(document.getElementById('prevGPA').value) || 0;
+            const prevHours = parseFloat(document.getElementById('prevHours').value) || 0;
+            
+            const hoursElements = document.querySelectorAll('.course-hours');
+            const gradeElements = document.querySelectorAll('.course-grade');
+            
+            let currentPoints = 0;
+            let currentHours = 0;
+            
+            for (let i = 0; i < hoursElements.length; i++) {
+                const hours = parseFloat(hoursElements[i].value);
+                const grade = parseFloat(gradeElements[i].value);
+                currentPoints += (hours * grade);
+                currentHours += hours;
+            }
+            
+            if (currentHours === 0) return; // منع القسمة على صفر
+
+            const semesterGPA = currentPoints / currentHours;
+            const totalHours = prevHours + currentHours;
+            const totalPoints = (prevGPA * prevHours) + currentPoints;
+            const cumulativeGPA = totalPoints / totalHours;
+            
+            const finalGPA = prevHours > 0 ? cumulativeGPA : semesterGPA;
+
+            // عرض النتائج
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('semesterGPA').innerText = semesterGPA.toFixed(2);
+            
+            if (prevHours > 0) {
+                document.getElementById('cumulativeContainer').style.display = 'block';
+                document.getElementById('cumulativeGPA').innerText = cumulativeGPA.toFixed(2);
+            } else {
+                document.getElementById('cumulativeContainer').style.display = 'none';
+            }
+            
+            document.getElementById('ratingText').innerText = getRating(finalGPA);
+
+            // منطق العبارة المضحكة
+            const msgBox = document.getElementById('funnyMsgBox');
+            if (finalGPA < 3.00) {
+                const randomMsg = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+                document.getElementById('funnyMsgText').innerText = "رسالة من معاذ: " + randomMsg;
+                msgBox.classList.remove('hidden');
+            } else {
+                msgBox.classList.add('hidden');
+            }
+            
+            // التمرير التلقائي للأسفل لرؤية النتيجة
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
